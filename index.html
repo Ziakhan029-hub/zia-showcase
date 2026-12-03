@@ -238,6 +238,7 @@
       <nav aria-label="Sections">
         <a href="#motion" data-i18n="nav_motion">Motion</a>
         <a href="#lessons" data-i18n="nav_lessons">Lessons</a>
+        <a href="#sims" data-i18n="nav_sims">Simulations</a>
         <a href="#apps" data-i18n="nav_apps">Apps</a>
         <a href="#web" data-i18n="nav_web">Web</a>
       </nav>
@@ -366,6 +367,18 @@
     </div>
   </section>
 
+  <!-- simulation design -->
+  <section id="sims">
+    <div class="wrap">
+      <div class="sec-head"><div class="chapter" data-i18n="sims_t">Simulation design</div><h2 data-i18n="sims_h">Circuit Lab: build it, switch it on, watch it work.</h2><p data-i18n="sims_p">A circuit simulator I designed and built for Moosa Academy students. Drag parts onto the board, wire them up and press Start: current flows, meters read and parts burn out when pushed too far. Three modes take students from a first LED to university power systems.</p></div>
+      <div class="viewer" data-viewer='[
+        {"t":"Circuits and Arduino","t_ar":"الدوائر والأردوينو","s":"Breadboard and schematic views, Arduino code or blocks, and missions from the power station to your home","s_ar":"لوحة تجارب ومخطط كهربائي، برمجة الأردوينو بالكود أو بالكتل، ومهمات من محطة الكهرباء إلى البيت","url":"https://ziakhan029-hub.github.io/moosa-tv-circuit-lab/?mode=basic","w":1440,"h":900,"kind":"laptop"},
+        {"t":"AC circuits","t_ar":"دوائر التيار المتردد","s":"Oscilloscope, rotating phasors, Bode plots, transients and Thévenin, with 11 guided labs","s_ar":"راسم إشارة، ومتجهات طورية دوّارة، ومخططات بود، والحالات العابرة، ونظرية ثيفنن، مع 11 تجربة موجّهة","url":"https://ziakhan029-hub.github.io/moosa-tv-circuit-lab/?mode=ac","w":1440,"h":900,"kind":"laptop"},
+        {"t":"Power systems (EE)","t_ar":"أنظمة القوى الكهربائية","s":"Three-phase load flow, faults and protection relays, and a day of generation on the grid","s_ar":"سريان القدرة ثلاثي الطور، والأعطال وأجهزة الحماية، ويوم كامل من التوليد على الشبكة","url":"https://ziakhan029-hub.github.io/moosa-tv-circuit-lab/?mode=adv","w":1440,"h":900,"kind":"laptop"}
+      ]'></div>
+    </div>
+  </section>
+
   <!-- apps -->
   <section id="apps">
     <div class="wrap">
@@ -429,7 +442,7 @@
 (() => {
   /* ---------- Arabic copy (English lives in the HTML) ---------- */
   const AR = {
-    nav_motion: 'الرسوم المتحركة', nav_lessons: 'الدروس', nav_apps: 'التطبيقات', nav_web: 'المواقع',
+    nav_motion: 'الرسوم المتحركة', nav_lessons: 'الدروس', nav_apps: 'التطبيقات', nav_web: 'المواقع', nav_sims: 'المحاكاة',
     role: 'المصمم الرئيسي في أكاديمية موسى',
     h1: 'أصنع دروس رياضيات تشاهدها، وتلمسها، وتلعب بها.',
     lede: 'شروحات متحركة، ودروس تفاعلية، وتطبيقات تعليمية، بالعربية أولاً. أصمّم منذ 2016.',
@@ -451,6 +464,7 @@
     exam_prep: 'تحضير للاختبارات', qudorat: 'قدرات',
     qudorat_p: 'تحضير تكيّفي لاختبار القدرات العامة: يكتشف نقاط ضعف الطالب ويدرّبه عليها بأسئلة بنمط الاختبار.',
     web_h: 'تصاميم مواقع لأكاديمية موسى',
+    sims_t: 'تصميم المحاكاة', sims_h: 'مختبر الدوائر: ابنِ الدائرة، شغّلها، وشاهدها تعمل.', sims_p: 'محاكي دوائر كهربائية صمّمته وبنيته لطلاب أكاديمية موسى. يسحب الطالب القطع إلى اللوحة ويوصّلها ثم يضغط تشغيل: يسري التيار، وتقرأ أجهزة القياس، وتحترق القطع إذا تجاوزت حدودها. ثلاثة أوضاع تنقل الطالب من أول مصباح LED إلى أنظمة القوى الجامعية.',
     contact_h: 'لنصنع معاً دروساً لا تُنسى.', contact_p: 'اضغط لمراسلتي مباشرة.',
     whatsapp: 'واتساب', email: 'البريد الإلكتروني', linkedin: 'لينكدإن',
     tt_ar: 'تيك توك (عربي)', tt_en: 'تيك توك (إنجليزي)',
