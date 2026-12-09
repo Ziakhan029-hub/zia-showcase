@@ -127,8 +127,10 @@
   .sec-head { display: grid; gap: 14px; margin-bottom: clamp(28px, 4vw, 44px); }
   .chapter { font-size: 17px; font-weight: 500; color: var(--blue); display: flex; gap: 10px; align-items: center; }
   .chapter::before { content: ""; width: 26px; height: 3px; background: var(--blue); border-radius: 2px; }
-  .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  @media (max-width: 1000px) { .skills { grid-template-columns: repeat(2, 1fr); } }
+  .skills { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .skill h3 { overflow-wrap: anywhere; }
+  @media (max-width: 1200px) and (min-width: 1001px) { .skills { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 1000px) { .skills { grid-template-columns: repeat(2, 1fr); } .skill:last-child { grid-column: 1 / -1; } }
   @media (max-width: 560px) { .skills { grid-template-columns: 1fr; } }
   .skill { background: #fff; border: 1.5px solid var(--grid-strong); border-radius: 6px; padding: 22px; display: flex; flex-direction: column; text-decoration: none; transition: border-color .2s ease, transform .2s ease; }
   .skill:hover { border-color: var(--ink); transform: translateY(-3px); }
@@ -187,6 +189,10 @@
   @media (max-width: 900px) { .viewer { grid-template-columns: 1fr; } }
   .tabs { display: flex; flex-direction: column; gap: 10px; }
   @media (max-width: 900px) { .tabs { flex-direction: row; overflow-x: auto; padding-bottom: 6px; } .tabs .tab { flex: 0 0 auto; max-width: 240px; } }
+  .tgroup { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 10px 0 -2px; }
+  .tgroup:first-child { margin-top: 0; }
+  html[lang="ar"] .tgroup { letter-spacing: 0; font-size: 14px; }
+  @media (max-width: 900px) { .tgroup { display: none; } }
   .tab { text-align: start; cursor: pointer; background: #fff; border: 1.5px solid var(--grid-strong); border-radius: 6px; padding: 14px 16px; }
   .tab b { display: block; font: 600 18px var(--display); color: var(--ink); }
   html[lang="ar"] .tab b { font-weight: 700; }
@@ -276,10 +282,11 @@
   <!-- skills -->
   <section id="skills" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head"><div class="chapter" data-i18n="what_i_do">What I do</div><h2 data-i18n="skills_h">Four skills, one goal: lessons students remember</h2></div>
+      <div class="sec-head"><div class="chapter" data-i18n="what_i_do">What I do</div><h2 data-i18n="skills_h">Five skills, one goal: lessons students remember</h2></div>
       <div class="skills">
         <a class="skill" href="#motion"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></span><h3 data-i18n="sk1_t">Motion design</h3><p data-i18n="sk1_p">Short animated explainers in Arabic and English.</p><span class="tools">After Effects</span><span class="go" data-i18n="watch">Watch</span></a>
         <a class="skill" href="#lessons"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18M3 20V4"/><path d="M5 17l5-6 4 3 6-8"/></svg></span><h3 data-i18n="sk2_t">Interactive lessons</h3><p data-i18n="sk2_p">Books, labs and quizzes that run in the browser.</p><span class="tools">HTML, CSS, JavaScript</span><span class="go" data-i18n="try_them">Try them</span></a>
+        <a class="skill" href="#sims"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span><h3 data-i18n="sk5_t">Simulations</h3><p data-i18n="sk5_p">3D labs students build, break and fix: circuits, machines and networks.</p><span class="tools">WebGL, JavaScript</span><span class="go" data-i18n="play">Play</span></a>
         <a class="skill" href="#apps"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span><h3 data-i18n="sk3_t">Learning apps</h3><p data-i18n="sk3_p">An AI math tutor and an adaptive exam-prep app.</p><span class="tools" data-i18n="sk3_tools">AI-assisted development</span><span class="go" data-i18n="see_demos">See demos</span></a>
         <a class="skill" href="#web"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/></svg></span><h3 data-i18n="sk4_t">UI/UX design</h3><p data-i18n="sk4_p">Websites and product screens, Arabic-first.</p><span class="tools" data-i18n="since">Since 2016</span><span class="go" data-i18n="browse">Browse</span></a>
       </div>
@@ -370,12 +377,13 @@
   <!-- simulation design -->
   <section id="sims">
     <div class="wrap">
-      <div class="sec-head"><div class="chapter" data-i18n="sims_t">Simulation design</div><h2 data-i18n="sims_h">Circuit Lab: build it, switch it on, watch it work.</h2><p data-i18n="sims_p">A circuit simulator I designed and built for Moosa Academy students. Drag parts onto the board, wire them up and press Start: current flows, meters read and parts burn out when pushed too far. Three modes take students from a first LED to university power systems, and a Drone Lab takes them from choosing parts to flying their own quadcopter.</p></div>
+      <div class="sec-head"><div class="chapter" data-i18n="sims_t">Simulation design</div><h2 data-i18n="sims_h">Labs students can build, break and fix.</h2><p data-i18n="sims_p">Two simulators I designed and built for Moosa Academy students. Circuit Lab covers electronics, electrical power and mechanics, from a first LED to a car workshop. NetLab puts them inside an office network in first person.</p></div>
       <div class="viewer" data-viewer='[
-        {"t":"Circuits and Arduino","t_ar":"الدوائر والأردوينو","s":"Breadboard and schematic views, Arduino code or blocks, and missions from the power station to your home","s_ar":"لوحة تجارب ومخطط كهربائي، برمجة الأردوينو بالكود أو بالكتل، ومهمات من محطة الكهرباء إلى البيت","url":"https://ziakhan029-hub.github.io/moosa-tv-circuit-lab/?mode=basic","w":1440,"h":900,"kind":"laptop"},
-        {"t":"AC circuits","t_ar":"دوائر التيار المتردد","s":"Oscilloscope, rotating phasors, Bode plots, transients and Thévenin, with 11 guided labs","s_ar":"راسم إشارة، ومتجهات طورية دوّارة، ومخططات بود، والحالات العابرة، ونظرية ثيفنن، مع 11 تجربة موجّهة","url":"https://ziakhan029-hub.github.io/moosa-tv-circuit-lab/?mode=ac","w":1440,"h":900,"kind":"laptop"},
-        {"t":"Power systems (EE)","t_ar":"أنظمة القوى الكهربائية","s":"Three-phase load flow, faults and protection relays, and a day of generation on the grid","s_ar":"سريان القدرة ثلاثي الطور، والأعطال وأجهزة الحماية، ويوم كامل من التوليد على الشبكة","url":"https://ziakhan029-hub.github.io/moosa-tv-circuit-lab/?mode=adv","w":1440,"h":900,"kind":"laptop"},
-        {"t":"Drone Lab","t_ar":"مختبر الطائرات المسيّرة","s":"Choose the parts, assemble and wire a quadcopter, write its Arduino flight code, tune the PID and fly it in 3D","s_ar":"اختيار القطع، وتجميع طائرة رباعية المراوح وتوصيلها، وكتابة كود الطيران بالأردوينو، وضبط PID، ثم الطيران بها ثلاثي الأبعاد","url":"https://ziakhan029-hub.github.io/moosa-tv-circuit-lab/?mode=basic&drone=1","w":1440,"h":900,"kind":"laptop"}
+        {"g":"Circuit Lab","g_ar":"مختبر الدوائر","t":"Circuits and Arduino","t_ar":"الدوائر والأردوينو","s":"Breadboard and schematic views, Arduino code or blocks","s_ar":"لوحة تجارب ومخطط كهربائي، وبرمجة الأردوينو بالكود أو بالكتل","url":"https://ziakhan029-hub.github.io/moosa-tv-circuit-lab/?sec=el&mod=circ","w":1440,"h":900,"kind":"laptop"},
+        {"t":"Drone Lab","t_ar":"مختبر الطائرات المسيّرة","s":"Pick parts, assemble, code and fly a quadcopter in 3D","s_ar":"اختر القطع، وجمّع طائرة رباعية المراوح، وبرمجها، وطِر بها ثلاثي الأبعاد","url":"https://ziakhan029-hub.github.io/moosa-tv-circuit-lab/?sec=el&drone=1","w":1440,"h":900,"kind":"laptop"},
+        {"t":"Electrical power","t_ar":"القوى الكهربائية","s":"Grid missions, AC circuits with a scope and phasors, university power systems","s_ar":"مهمات شبكة الكهرباء، ودوائر التيار المتردد براسم إشارة ومتجهات طورية، وأنظمة القوى الجامعية","url":"https://ziakhan029-hub.github.io/moosa-tv-circuit-lab/?mod=ac","w":1440,"h":900,"kind":"laptop"},
+        {"t":"Mechanics and car workshop","t_ar":"الميكانيكا وورشة السيارات","s":"Gears, levers, engine and robot arm, plus a 3D garage with real faults to diagnose","s_ar":"تروس وروافع ومحرك وذراع آلية، وورشة سيارات ثلاثية الأبعاد بأعطال حقيقية للتشخيص","url":"https://ziakhan029-hub.github.io/moosa-tv-circuit-lab/?mod=car","w":1440,"h":900,"kind":"laptop"},
+        {"g":"NetLab","g_ar":"مختبر الشبكات","t":"Office network in 3D","t_ar":"شبكة مكتب ثلاثية الأبعاد","s":"Walk in first person, plug cables, configure routers and switches, trace every packet","s_ar":"تجوّل بمنظور الشخص الأول، وصِل الكابلات، واضبط الموجّهات والمحوّلات، وتتبّع كل حزمة","url":"https://ziakhan029-hub.github.io/moosa-tv-netlab/","w":1440,"h":900,"kind":"laptop"}
       ]'></div>
     </div>
   </section>
@@ -450,7 +458,8 @@
     see_work: 'شاهد أعمالي', get_in_touch: 'تواصل معي',
     sl_a: 'تمدد رأسي (أ)', sl_k: 'انضغاط أفقي (ب)', sl_d: 'إزاحة (د)',
     cap: 'اسحب القمة البرتقالية أو حرّك المؤشرات. هذا نوع الدروس التي أصمّمها.',
-    what_i_do: 'ماذا أقدّم', skills_h: 'أربع مهارات، وهدف واحد: دروس لا تُنسى',
+    what_i_do: 'ماذا أقدّم', skills_h: 'خمس مهارات، وهدف واحد: دروس لا تُنسى',
+    sk5_t: 'المحاكاة', sk5_p: 'مختبرات ثلاثية الأبعاد يبني فيها الطلاب ويجرّبون ويُصلحون: دوائر وآلات وشبكات.', play: 'جرّبها',
     sk1_t: 'تصميم الموشن جرافيك', sk1_p: 'شروحات متحركة قصيرة بالعربية والإنجليزية.', watch: 'شاهد',
     sk2_t: 'دروس تفاعلية', sk2_p: 'كتب ومختبرات واختبارات تعمل في المتصفح.', try_them: 'جرّبها',
     sk3_t: 'تطبيقات تعليمية', sk3_p: 'معلّم رياضيات بالذكاء الاصطناعي، وتطبيق تكيّفي للتحضير للاختبارات.', sk3_tools: 'تطوير بمساعدة الذكاء الاصطناعي', see_demos: 'شاهد العروض',
@@ -465,7 +474,7 @@
     exam_prep: 'تحضير للاختبارات', qudorat: 'قدرات',
     qudorat_p: 'تحضير تكيّفي لاختبار القدرات العامة: يكتشف نقاط ضعف الطالب ويدرّبه عليها بأسئلة بنمط الاختبار.',
     web_h: 'تصاميم مواقع لأكاديمية موسى',
-    sims_t: 'تصميم المحاكاة', sims_h: 'مختبر الدوائر: ابنِ الدائرة، شغّلها، وشاهدها تعمل.', sims_p: 'محاكي دوائر كهربائية صمّمته وبنيته لطلاب أكاديمية موسى. يسحب الطالب القطع إلى اللوحة ويوصّلها ثم يضغط تشغيل: يسري التيار، وتقرأ أجهزة القياس، وتحترق القطع إذا تجاوزت حدودها. ثلاثة أوضاع تنقل الطالب من أول مصباح LED إلى أنظمة القوى الجامعية، ومختبر للطائرات المسيّرة يأخذه من اختيار القطع إلى الطيران بطائرته الرباعية.',
+    sims_t: 'تصميم المحاكاة', sims_h: 'مختبرات يبني فيها الطلاب ويجرّبون ويُصلحون.', sims_p: 'محاكيان صمّمتهما وبنيتهما لطلاب أكاديمية موسى. مختبر الدوائر يغطي الإلكترونيات والقوى الكهربائية والميكانيكا، من أول مصباح LED إلى ورشة السيارات. ومختبر الشبكات يضع الطالب داخل شبكة مكتب بمنظور الشخص الأول.',
     contact_h: 'لنصنع معاً دروساً لا تُنسى.', contact_p: 'اضغط لمراسلتي مباشرة.',
     whatsapp: 'واتساب', email: 'البريد الإلكتروني', linkedin: 'لينكدإن',
     tt_ar: 'تيك توك (عربي)', tt_en: 'تيك توك (إنجليزي)',
@@ -614,6 +623,7 @@
   document.querySelectorAll('[data-viewer]').forEach(root => {
     const items = JSON.parse(root.dataset.viewer);
     root.innerHTML = `<div class="tabs" role="tablist">${items.map((it, i) =>
+      (it.g ? `<p class="tgroup" data-g="${i}"></p>` : '') +
       `<button class="tab" role="tab" aria-selected="${i === 0}" data-i="${i}"><b></b><span></span></button>`).join('')}</div>
       <div class="stage"><div class="device"><iframe title="Live preview"></iframe></div>
       <a class="open-link" target="_blank" rel="noopener">${extIcon}<span data-i18n="open_full">Open full screen</span></a></div>`;
@@ -625,6 +635,7 @@
         tab.querySelector('b').textContent = lang === 'ar' ? items[i].t_ar : items[i].t;
         tab.querySelector('span').textContent = lang === 'ar' ? items[i].s_ar : items[i].s;
       });
+      root.querySelectorAll('.tgroup').forEach(g => { const it = items[+g.dataset.g]; g.textContent = lang === 'ar' ? it.g_ar : it.g; });
       open.querySelector('span').textContent = t('open_full');
     }
     function layout() {
