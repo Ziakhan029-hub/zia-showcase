@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<!-- © 2026 Zia Khan (ziak6666@gmail.com). All rights reserved. No copying, reuse or redistribution without written permission. -->
+<meta name="author" content="Zia Khan">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zia Khan, Learning Designer</title>
@@ -233,6 +235,7 @@
   .reach-card b { display: block; font: 600 20px var(--display); }
   .reach-card b + span { display: block; font-size: 15px; color: var(--ink-soft); margin-top: 2px; word-break: break-all; }
   footer { background: var(--ink); color: #8fa0c2; font-size: 14px; padding: 0 0 32px; }
+  footer a { color: inherit; }
 </style>
 </head>
 <body>
@@ -445,7 +448,7 @@
     </div>
   </div>
 </section>
-<footer><div class="wrap" data-i18n="footer">Zia Khan. Built by hand with HTML, CSS and JavaScript.</div></footer>
+<footer><div class="wrap"><span data-i18n="footer">© 2026 Zia Khan. Built by hand with HTML, CSS and JavaScript.</span> <a href="mailto:ziak6666@gmail.com">ziak6666@gmail.com</a> · <span data-i18n="rights">All rights reserved.</span></div></footer>
 
 <script>
 (() => {
@@ -478,7 +481,8 @@
     contact_h: 'لنصنع معاً دروساً لا تُنسى.', contact_p: 'اضغط لمراسلتي مباشرة.',
     whatsapp: 'واتساب', email: 'البريد الإلكتروني', linkedin: 'لينكدإن',
     tt_ar: 'تيك توك (عربي)', tt_en: 'تيك توك (إنجليزي)',
-    footer: 'Zia Khan. صُمّم وبُني يدوياً بـ HTML وCSS وJavaScript.'
+    footer: '© 2026 Zia Khan. صُمّم وبُني يدوياً بـ HTML وCSS وJavaScript.',
+    rights: 'جميع الحقوق محفوظة.'
   };
   const EN = {};
   document.querySelectorAll('[data-i18n]').forEach(el => { EN[el.dataset.i18n] = el.textContent; });
