@@ -10,9 +10,9 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Zia Khan: math you can watch, touch and play">
 <meta property="og:description" content="Animated explainers, interactive lessons, learning apps and web design, all live to try.">
-<meta property="og:image" content="https://ziakhan029-hub.github.io/zia-showcase/cover.png">
+<meta property="og:image" content="https://ziakhan029-hub.github.io/zia-showcase/schools/og.jpg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="627">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://ziakhan029-hub.github.io/zia-showcase/schools/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,30 +21,35 @@
 </head>
 <body class="has-sub">
 
+<!-- studio-head -->
 <header>
   <div class="wrap">
-    <a class="logo" href="../"><i></i>Zia Khan</a>
+    <a class="logo" href="../">Zia Khan</a>
     <div class="head-end">
-      <nav aria-label="Main"><a href="./" aria-current="page" data-i18n="nav_schools">Schools and universities</a><a href="../professional/" data-i18n="nav_pro">Professional courses</a></nav>
+      <nav aria-label="Main"><a href="../schools/" aria-current="page" data-ar="المدارس والجامعات">Schools and universities</a><a href="../professional/" data-ar="الدورات المهنية">Professional courses</a></nav>
       <button id="lang-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="lang-label" class="to-ar">العربية</span></button>
     </div>
   </div>
-  <div class="subnav"><div class="wrap">
-    <a href="#motion" data-i18n="nav_motion">Motion</a>
-    <a href="#lessons" data-i18n="nav_lessons">Lessons</a>
-    <a href="#sims" data-i18n="nav_sims">Simulations</a>
-    <a href="#apps" data-i18n="nav_apps">Apps</a>
-    <a href="#web" data-i18n="nav_web">Web</a>
-  </div></div>
+  <div class="subnav"><div class="wrap"><a href="#motion" data-ar="الرسوم المتحركة">Videos</a><a href="#lessons" data-ar="الدروس">Lessons</a><a href="#sims" data-ar="المحاكاة">Simulations</a><a href="#apps" data-ar="التطبيقات">Apps</a><a href="#web" data-ar="المواقع">Web</a></div></div>
 </header>
+<!-- /studio-head -->
 
 <main id="top">
-  <!-- hero: a live manipulative is the first thing visitors touch -->
-  <div class="hero">
+<!-- studio -->
+<div id="stage">
+  <canvas id="cv" role="img" aria-label="A 3D studio with letters that spell Schools, and objects from the lessons and labs. Everything can be picked up."></canvas>
+  <p id="wait" data-ar="نجهّز الاستوديو…">Setting up the studio…</p>
+  <div class="say"><h1 data-ar="أصنع دروس رياضيات تشاهدها، وتلمسها، وتلعب بها.">I make math you can watch, touch and play.</h1></div>
+  <div class="dock"><div class="gos many"><a class="go3" href="#motion"><span data-ar="شروحات متحركة">Explainer videos</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="go3" href="#lessons"><span data-ar="دروس تفاعلية">Interactive lessons</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="go3" href="#sims"><span data-ar="محاكاة">Simulations</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="go3" href="#apps"><span data-ar="تطبيقات تعليمية">Learning apps</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="go3" href="#web"><span data-ar="تصميم مواقع">Web design</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="mid"><span id="hint" data-ar="التقط أي شيء">Pick anything up</span><button type="button" id="tidy" data-ar="رتّب">Tidy up</button><button type="button" id="snd" aria-pressed="true" data-ar="الصوت">Sound</button></div></div>
+  <a id="tag" hidden><span id="tagname"></span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+<!-- /studio -->
+  <!-- a live manipulative -->
+  <div class="play">
     <div class="wrap">
       <div>
-        <div class="role" data-i18n="role">Lead Designer at Moosa Academy</div>
-        <h1 data-i18n="h1">I make math you can watch, touch and play.</h1>
+        <div class="chapter" data-i18n="role">Lead Designer at Moosa Academy</div>
+        <h2 data-i18n="play_h">Drag the orange dot.</h2>
         <p class="lede" data-i18n="lede">Arabic-first animated explainers, interactive lessons and learning apps. Designing since 2016.</p>
         <div class="cta">
           <a class="btn" href="#motion" data-i18n="see_work">See my work</a>
@@ -240,7 +245,7 @@
     nav_schools: 'المدارس والجامعات', nav_pro: 'الدورات المهنية',
     nav_motion: 'الرسوم المتحركة', nav_lessons: 'الدروس', nav_apps: 'التطبيقات', nav_web: 'المواقع', nav_sims: 'المحاكاة',
     role: 'المصمم الرئيسي في أكاديمية موسى',
-    h1: 'أصنع دروس رياضيات تشاهدها، وتلمسها، وتلعب بها.',
+    play_h: 'اسحب النقطة البرتقالية.',
     lede: 'شروحات متحركة، ودروس تفاعلية، وتطبيقات تعليمية، بالعربية أولاً. أصمّم منذ 2016.',
     see_work: 'شاهد أعمالي', get_in_touch: 'تواصل معي',
     sl_a: 'تمدد رأسي (أ)', sl_k: 'انضغاط أفقي (ب)', sl_d: 'إزاحة (د)',
@@ -271,6 +276,7 @@
   const EN = {};
   document.querySelectorAll('[data-i18n]').forEach(el => { EN[el.dataset.i18n] = el.textContent; });
   EN.open_full = 'Open full screen';
+  const both = [...document.querySelectorAll('[data-ar]')]; both.forEach(el => { el.dataset.en = el.textContent; });
   const listeners = [];
   let lang = 'en';
   const t = k => (lang === 'ar' ? AR : EN)[k];
@@ -280,6 +286,7 @@
     document.documentElement.lang = l;
     document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
     document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+    both.forEach(el => { el.textContent = el.dataset[l]; });
     const label = document.getElementById('lang-label');
     label.textContent = l === 'ar' ? 'English' : 'العربية';
     label.className = l === 'ar' ? '' : 'to-ar';
@@ -456,6 +463,17 @@
   setLang(start === 'ar' ? 'ar' : 'en');
 })();
 </script>
+<script>addEventListener("scroll", () => document.querySelector("header").classList.toggle("solid", scrollY > document.getElementById("stage").offsetHeight - 90), { passive: true });</script>
+<!-- studio-scripts -->
+<script>addEventListener("error", function () { if (!document.body.classList.contains("ready")) document.body.classList.add("flat"); }, true); setTimeout(function () { if (!document.body.classList.contains("ready")) document.body.classList.add("flat"); }, 25000);</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+<script>var exports = {}, require = () => ({ performance: window.performance });</script>
+<script src="https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.cjs.js"></script>
+<script>var CANNON = exports;</script>
+<script>window.STUDIO = {"tone":["#2468e8","#2468e8"],"aimTall":1.3,"letters":{"en":{"wide":[{"t":["l-s","l-c","l-h","l-o","l-o","l-l","l-s"],"h":1.5,"z":-0.9}],"tall":[{"t":["l-s","l-c","l-h","l-o","l-o","l-l","l-s"],"h":1.05,"z":0.3}]},"ar":{"wide":[{"t":["ar-schools"],"h":2.1,"z":-0.9}],"tall":[{"t":["ar-schools"],"h":1.75,"z":0.3}]}},"items":[{"m":"v8","s":1.95,"name":["Engine Lab","مختبر المحرك"],"url":"https://ziakhan029-hub.github.io/engine-assembly-simulator/simulator/","wide":[-6.2,-0.45,0.62],"tall":[-2.0,-2.6,0.62]},{"m":"robot","s":2.1,"name":["Mechanics lab","مختبر الميكانيكا"],"url":"https://ziakhan029-hub.github.io/moosa-tv-circuit-lab/?mod=car","wide":[6.0,-0.3,2.6],"tall":[0.7,-2.6,-0.4]},{"m":"drone","s":1.8,"name":["Drone Lab","مختبر الطائرات المسيّرة"],"url":"https://ziakhan029-hub.github.io/moosa-tv-circuit-lab/?sec=el&drone=1","wide":[-1.0,2.75,-0.6,0.5],"tall":[2.4,1.8,-3.6,0.5],"fly":1},{"m":"plane","s":1.9,"name":["Explainer videos","شروحات متحركة"],"url":"#motion","wide":[3.4,2.95,-0.8,2.5],"tall":[2.6,1.6,-1.2,2.5],"fly":1},{"m":"laptop","s":1.2,"name":["Interactive lessons","دروس تفاعلية"],"url":"#lessons","wide":[0.2,3.2,0],"tall":[-1.6,3.0,0.3],"img":"../assets/studio/math.jpg"},{"m":"bulb","s":1.4,"name":["Electrical power lab","مختبر القوى الكهربائية"],"url":"https://ziakhan029-hub.github.io/moosa-tv-circuit-lab/?mod=ac","wide":[-2.4,1.9,0.3,1.62],"tall":[1.0,2.0,0.3,1.62]},{"m":"mcu","s":1.35,"name":["Circuit Lab","مختبر الدوائر"],"url":"https://ziakhan029-hub.github.io/moosa-tv-circuit-lab/?sec=el&mod=circ","wide":[-4.4,2.3,0.38],"tall":[1.7,3.2,0.3]},{"m":"transistor","s":1.05,"name":["Circuit Lab","مختبر الدوائر"],"url":"https://ziakhan029-hub.github.io/moosa-tv-circuit-lab/?sec=el&mod=circ","wide":[-3.0,3.5,0.5,-1.5],"tall":[-1.9,4.5,0.5,-1.5]},{"m":"resistor","s":1.2,"name":["Circuit Lab","مختبر الدوائر"],"url":"https://ziakhan029-hub.github.io/moosa-tv-circuit-lab/?sec=el&mod=circ","wide":[2.6,3.5,-0.4],"tall":[2.4,4.3,-0.4]},{"m":"camera","s":1.05,"name":["Explainer videos","شروحات متحركة"],"url":"#motion","wide":[2.4,1.9,-0.35],"tall":[0.6,4.4,0.2]},{"m":"pliers","s":1.1,"name":["Engine Lab","مختبر المحرك"],"url":"https://ziakhan029-hub.github.io/engine-assembly-simulator/simulator/","wide":[4.7,2.7,-0.3],"tall":[2.9,1.7,0.6]}],"up":"../"};</script>
+<script src="../assets/studio/core.js"></script>
+<script src="../assets/studio/studio.js"></script>
+<!-- /studio-scripts -->
 <!-- visitor stats: https://ziakhan.goatcounter.com (no cookies) -->
 <script data-goatcounter="https://ziakhan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

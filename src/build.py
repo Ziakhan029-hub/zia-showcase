@@ -1,30 +1,41 @@
 #!/usr/bin/env python3
 # © 2026 Zia Khan (ziak6666@gmail.com). All rights reserved.
-"""Builds index.html, professional/index.html and one page per course.
+"""Builds index.html, professional/index.html, one page per course, and the 3D studio at the top of schools/index.html.
 To add a subject:
   1. make professional/<id>/ with lesson/index.html, simulation/index.html, storyboard/01.jpg ...
-     and cover.jpg, lesson.jpg, simulation.jpg (about 1280 px wide)
+     and cover.jpg, lesson.jpg, simulation.jpg (about 1280 px wide), plus studio-wide.jpg and studio-tall.jpg (pictures of its studio) and og.jpg
   2. add it to COURSES below and run: python3 src/build.py
-schools/index.html is edited by hand."""
+Studio plans: things standing on the floor are [x, z, turn, roll]; things that fly are [x, height, z, turn].
+The rest of schools/index.html is edited by hand."""
 import pathlib, re, json
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://ziakhan029-hub.github.io/zia-showcase/'
 
+en = lambda w: [' ' if c == ' ' else 'l-' + c.lower() for c in w]
 COURSES = [
-  dict(id='tool-check',
+  dict(id='tool-check', tone='#dc3522',
     subject=('Aviation maintenance', 'صيانة الطائرات'), title=('Tool check', 'فحص الأدوات'),
     line=('After every job, the technician checks that no tool is left inside the aircraft.', 'بعد كل عمل، يتأكد الفني من عدم بقاء أي أداة داخل الطائرة.'),
     method=('Count, search, close', 'عُدّ، ابحث، أغلق'), who=('Maintenance technicians and trainees', 'فنيو الصيانة والمتدربون'),
     lesson=('Three jobs in an engine bay: count the tray, search with a torch, then decide if the engine can close.', 'ثلاث مهام في محرك طائرة: عُدّ الأدوات، وابحث بالمصباح، ثم قرّر هل يُغلق المحرك.'),
     sim=('The same three jobs by hand in 3D. Tools have real weight, and an engine closed too early breaks.', 'المهام الثلاث نفسها باليد وبأبعاد ثلاثية. للأدوات وزن حقيقي، والمحرك الذي يُغلق مبكراً يتعطل.'),
-    note=('Sample course. The aircraft, engine and people are fictional. It does not replace a company’s tool control procedure or the approved maintenance manual.', 'دورة نموذجية. الطائرة والمحرك والأشخاص خياليون، ولا تغني عن إجراءات الشركة لضبط الأدوات أو دليل الصيانة المعتمد.')),
-  dict(id='find-the-real-need',
+    note=('Sample course. The aircraft, engine and people are fictional. It does not replace a company’s tool control procedure or the approved maintenance manual.', 'دورة نموذجية. الطائرة والمحرك والأشخاص خياليون، ولا تغني عن إجراءات الشركة لضبط الأدوات أو دليل الصيانة المعتمد.'),
+    letters=dict(en=dict(wide=[dict(t=en('TOOL CHECK'), h=1.22, z=-.9, gap=.5)], tall=[dict(t=en('TOOL'), h=1.35, z=-1.9, x=-3.4), dict(t=en('CHECK'), h=1.42, z=1.35)]),
+                 ar=dict(wide=[dict(t=['ar-tools', ' ', 'ar-check'], h=1.62, z=-.9, gap=.5)], tall=[dict(t=['ar-check'], h=1.5, z=-1.9, x=-3.4), dict(t=['ar-tools'], h=1.7, z=1.35)])),
+    items=[('laptop', 1.15, 'lesson', 'lesson.jpg', [-3.5, 3.35, .3], [-1.85, 3.7, .3]), ('board', 1.0, 'storyboard', 'storyboard/03.jpg', [-.9, 3.3, -.05], [2.45, -1.9, -.25]), ('jet', 3.0, 'simulation', None, [6.35, -.4, 1.0], [1.65, 4.35, .85]),
+           ('pump', 1.75, 'simulation', None, [-6.35, -.3, .5], None), ('ecu', 1.15, 'simulation', None, [-5.9, 1.9, .5], [-2.7, -.5, .3]), ('spanner', 1.35, 'lesson', None, [1.2, 1.55, 1.1], [-1.2, -.5, 1.3]), ('pliers', 1.15, 'lesson', None, [2.5, 1.6, .3], [.35, -.5, .6]),
+           ('ratchet', 1.3, 'lesson', None, [1.75, 3.0, 1.25], [.2, 2.6, 1.3]), ('driver', 1.2, 'lesson', None, [3.75, 2.2, -.4], [1.5, -.5, .9]), ('mallet', 1.35, 'simulation', None, [5.1, 2.4, -.85], None), ('hex', .8, 'lesson', None, [3.2, 3.2, .5], None), ('radio', 1.05, 'simulation', None, [4.3, 3.5, -.5], [3.0, .1, -.3])]),
+  dict(id='find-the-real-need', tone='#07834f',
     subject=('Sales', 'المبيعات'), title=('Find the real need', 'اكتشف الحاجة الحقيقية'),
     line=('The seller asks questions, finds what the customer really needs, and chooses the right product.', 'يسأل البائع العميل، ويكتشف ما يحتاجه فعلاً، ثم يختار المنتج المناسب.'),
     method=('Ask, listen, choose', 'اسأل، استمع، اختر'), who=('Shop sellers', 'البائعون في المتاجر'),
     lesson=('Three customers, two questions each, one product to recommend. The face shows if the choice was right.', 'ثلاثة عملاء، وسؤالان لكل منهم، ومنتج واحد توصي به. ووجه العميل يخبرك إن أصبت.'),
     sim=('Stand behind the counter in 3D. Customers walk in and speak, and you hand over the laptop that fits.', 'قف خلف طاولة البيع بأبعاد ثلاثية. يدخل العملاء ويتحدثون، وتقدّم لهم الحاسوب المناسب.'),
-    note=('Sample course. The shop, customers and products are fictional.', 'دورة نموذجية. المتجر والعملاء والمنتجات خياليون.')),
+    note=('Sample course. The shop, customers and products are fictional.', 'دورة نموذجية. المتجر والعملاء والمنتجات خياليون.'),
+    letters=dict(en=dict(wide=[dict(t=en('REAL NEED'), h=1.4, z=-.9, gap=.55)], tall=[dict(t=en('REAL'), h=1.35, z=-1.9, x=-3.4), dict(t=en('NEED'), h=1.6, z=1.35)]),
+                 ar=dict(wide=[dict(t=['ar-real', ' ', 'ar-need'], h=1.2, z=-.9, gap=.5)], tall=[dict(t=['ar-need'], h=1.4, z=-1.9, x=-3.4), dict(t=['ar-real'], h=1.4, z=1.35)])),
+    items=[('laptop', 1.15, 'lesson', 'lesson.jpg', [-3.3, 3.3, .3], [-1.85, 3.7, .3]), ('board', 1.0, 'storyboard', 'storyboard/03.jpg', [-.35, 3.3, -.05], [2.45, -1.9, -.25]), ('laptop', 1.15, 'simulation', 'simulation.jpg', [2.7, 3.2, -.3], [1.8, 3.9, -.3]),
+           ('chair', 1.8, 'simulation', None, [-6.3, -.4, .7], None), ('phones', 1.9, 'simulation', None, [6.1, -.4, -.45], None), ('camera', 1.0, 'simulation', None, [5.1, 2.0, -.4], [-2.3, -.45, .3]), ('pos', 1.1, 'simulation', None, [4.7, 3.4, .5], [-.4, -.5, .9]), ('pos', 1.1, 'lesson', None, [-5.4, 2.4, -.4], [1.4, -.45, -.5])]),
 ]
 
 esc = lambda s: s.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
@@ -44,10 +55,47 @@ school = (ROOT / 'schools/index.html').read_text()
 reach = re.search(r'<div class="reach">.*?\n    </div>', school, re.S).group(0)
 reach = reach.replace('<b data-i18n="whatsapp">WhatsApp</b>', T(('WhatsApp', 'واتساب'), 'b')).replace('<b data-i18n="email">Email</b>', T(('Email', 'البريد الإلكتروني'), 'b')).replace('<b data-i18n="linkedin">LinkedIn</b>', T(('LinkedIn', 'لينكدإن'), 'b'))
 assert 'data-i18n' not in reach
-LANG = re.search(r'<button id="lang-btn".*?</button>', school, re.S).group(0)
+LANG = '''<button id="lang-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="lang-label" class="to-ar">العربية</span></button>'''
 
-def page(path, up, title, desc, img, area, body):
+TIDY = svg('<path d="M4 12a8 8 0 108-8H7M10 1L7 4l3 3"/>', 2.4)
+SCRIPTS = '''<script>addEventListener("error", function () { if (!document.body.classList.contains("ready")) document.body.classList.add("flat"); }, true); setTimeout(function () { if (!document.body.classList.contains("ready")) document.body.classList.add("flat"); }, 25000);</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+<script>var exports = {}, require = () => ({ performance: window.performance });</script>
+<script src="https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.cjs.js"></script>
+<script>var CANNON = exports;</script>
+'''
+def scripts(up, plan):
+    return SCRIPTS + f'<script>window.STUDIO = {json.dumps(dict(plan, up=up), ensure_ascii=False, separators=(",", ":"))};</script>\n<script src="{up}assets/studio/core.js"></script>\n<script src="{up}assets/studio/studio.js"></script>'
+def item(m, s, name, url, img, wide, tall, fly=False):
+    d = dict(m=m, s=s, name=name, url=url, wide=wide, tall=tall)
+    if img: d['img'] = img
+    if fly: d['fly'] = 1
+    return d
+def go(href, p): return f'<a class="go3" href="{href}">{T(p)}{ARR}</a>'
+def stage(label, say, gos, many=False):
+    mid = f'''<div class="mid">{T(('Pick anything up', 'التقط أي شيء'), attr='id="hint"')}<button type="button" id="tidy" data-ar="رتّب">Tidy up</button><button type="button" id="snd" aria-pressed="true" data-ar="الصوت">Sound</button></div>'''
+    return f'''<div id="stage">
+  <canvas id="cv" role="img" aria-label="{esc(label)}"></canvas>
+  <p id="wait" data-ar="نجهّز الاستوديو…">Setting up the studio…</p>
+  <div class="say">{say}</div>
+  <div class="dock">{'<div class="gos many">' if many else '<div class="gos">'}{''.join(gos)}</div>{mid}</div>
+  <a id="tag" hidden><span id="tagname"></span>{ARR}</a>
+</div>'''
+
+def head_bar(up, area):
     cur = lambda a: ' aria-current="page"' if a == area else ''
+    if not area: return f'''<header><div class="wrap"><div class="head-end"><a href="#contact" class="to-contact" data-ar="تواصل معي">Contact</a>{LANG}</div></div></header>'''
+    return f'''<header>
+  <div class="wrap">
+    <a class="logo" href="{up}">Zia Khan</a>
+    <div class="head-end">
+      <nav aria-label="Main"><a href="{up}schools/"{cur('schools')} data-ar="المدارس والجامعات">Schools and universities</a><a href="{up}professional/"{cur('pro')} data-ar="الدورات المهنية">Professional courses</a></nav>
+      {LANG}
+    </div>
+  </div>
+</header>'''
+
+def page(path, up, title, desc, img, area, top, body, plan, look=''):
     html = f'''<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
@@ -65,22 +113,16 @@ def page(path, up, title, desc, img, area, body):
 <meta property="og:url" content="{SITE}{path}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{up}assets/site.css">
 {HOME_REDIRECT if not area else ''}</head>
-<body>
+<body{' class="home"' if not area else ''}{f' style="{look}"' if look else ''}>
 
-<header>
-  <div class="wrap">
-    <a class="logo" href="{up or './'}"><i></i>Zia Khan</a>
-    <div class="head-end">
-      <nav aria-label="Main"><a href="{up}schools/"{cur('schools')} data-ar="المدارس والجامعات">Schools and universities</a><a href="{up}professional/"{cur('pro')} data-ar="الدورات المهنية">Professional courses</a></nav>
-      {LANG}
-    </div>
-  </div>
-</header>
+{head_bar(up, area)}
 
 <main id="top">
+{top}
 {body}
 </main>
 
@@ -93,6 +135,7 @@ def page(path, up, title, desc, img, area, body):
 </section>
 <footer><div class="wrap">{T(('© 2026 Zia Khan. Built by hand with HTML, CSS and JavaScript.', '© 2026 Zia Khan. صُمّم وبُني يدوياً بـ HTML وCSS وJavaScript.'))} <a href="mailto:ziak6666@gmail.com">ziak6666@gmail.com</a> · {T(('All rights reserved.', 'جميع الحقوق محفوظة.'))}</div></footer>
 <script src="{up}assets/site.js"></script>
+{scripts(up, plan)}
 <!-- visitor stats: https://ziakhan.goatcounter.com (no cookies) -->
 <script data-goatcounter="https://ziakhan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
@@ -103,64 +146,62 @@ def page(path, up, title, desc, img, area, body):
 # old links such as /zia-showcase/#sims still open the right place
 HOME_REDIRECT = "<script>if (/^#(motion|voices|lessons|sims|apps|web|skills)$/.test(location.hash)) location.replace('schools/' + location.search + location.hash);</script>\n"
 
-import math
-wave = 'M' + ' L'.join(f'{x} {180 - 92 * math.sin((x - 40) / 640 * 4 * math.pi):.1f}' for x in range(0, 641, 4))
-grid = ''.join(f'<path d="M{x} 0V360"/>' for x in range(0, 641, 40)) + ''.join(f'<path d="M0 {y}H640"/>' for y in range(20, 360, 40))
-WAVE = f'''<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A wave on graph paper with an orange handle to drag"><g stroke="#e3e9f4">{grid}</g><path d="M0 180H640M320 0V360" stroke="#4a5875" stroke-width="2"/><path d="{wave}" fill="none" stroke="#2f6fde" stroke-width="7" stroke-linejoin="round"/><path d="M440 180V88" stroke="#d18a19" stroke-width="3" stroke-dasharray="7 6"/><circle cx="440" cy="88" r="30" fill="#f2a93b" opacity=".25"/><circle cx="440" cy="88" r="16" fill="#f2a93b" stroke="#1b2a4a" stroke-width="4"/></svg>'''
-li = lambda *a: '<ul>' + ''.join(T(x, 'li') for x in a) + '</ul>'
+LAB = 'https://ziakhan029-hub.github.io/moosa-tv-circuit-lab/'
+ENGINE, MECH, DRONE, POWER, CIRC = ('Engine Lab', 'مختبر المحرك'), ('Mechanics lab', 'مختبر الميكانيكا'), ('Drone Lab', 'مختبر الطائرات المسيّرة'), ('Electrical power lab', 'مختبر القوى الكهربائية'), ('Circuit Lab', 'مختبر الدوائر')
+ENGINE_URL = 'https://ziakhan029-hub.github.io/engine-assembly-simulator/simulator/'
+part = {k: t for k, t, _ in PARTS}
+of = lambda c, k: (f"{c['title'][0]}: {part[k][0].lower()}", f"{c['title'][1]}: {part[k][1]}")
+TOOL, NEED = COURSES[0], COURSES[1]
 
+ZK = lambda: dict(en=dict(wide=[dict(t=en('ZIA KHAN'), h=1.5, z=-.9, gap=.6)], tall=[dict(t=en('ZIA'), h=1.5, z=-3.1, x=-3.35), dict(t=en('KHAN'), h=1.5, z=.95)]))
+tc, rn = 'professional/tool-check/', 'professional/find-the-real-need/'
 page('', '', ('Zia Khan, Learning Designer', 'Zia Khan | مصمم تعليمي'),
-  'Zia Khan, learning designer: math lessons, videos and simulations for schools and universities, and professional courses with an interactive lesson, storyboard and simulation.', 'cover-home.png', '', f'''  <div class="front">
-    <div class="wrap">
-      {T(('Lead Designer at Moosa Academy', 'المصمم الرئيسي في أكاديمية موسى'), 'div', 'class="role"')}
-      {T(('I design learning you can watch, touch and play.', 'أصمّم تعليماً تشاهده، وتلمسه، وتلعب به.'), 'h1')}
-      <div class="doors">
-        <a class="door" href="schools/">
-          <div class="pic">{WAVE}</div>
-          <div class="txt">
-            {T(('Schools and universities', 'المدارس والجامعات'), 'h2')}
-            {T(('Math, electronics, networks and mechanics for students, in Arabic and English.', 'رياضيات وإلكترونيات وشبكات وميكانيكا للطلاب، بالعربية والإنجليزية.'), 'p')}
-            {li(('Explainer videos', 'شروحات متحركة'), ('Interactive lessons', 'دروس تفاعلية'), ('Simulations', 'محاكاة'), ('Learning apps', 'تطبيقات تعليمية'), ('Web design', 'تصميم مواقع'))}
-            <span class="btn">{T(('See school work', 'شاهد أعمال المدارس'))}{ARR}</span>
-          </div>
-        </a>
-        <a class="door pro" href="professional/">
-          <div class="pic"><img src="professional/tool-check/cover.jpg" width="1280" height="720" alt="An open aircraft engine in a hangar, with a tool cart in front"></div>
-          <div class="txt">
-            {T(('Professional courses', 'الدورات المهنية'), 'h2')}
-            {T(('Workplace training by subject. Each one has a lesson, its storyboard and a simulation to practice in.', 'تدريب مهني حسب التخصص. لكل موضوع درس، وستوري بورد، ومحاكاة للتدرّب.'), 'p')}
-            {li(*[c['subject'] for c in COURSES])}
-            <span class="btn">{T(('See the courses', 'شاهد الدورات'))}{ARR}</span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </div>''')
+  'Zia Khan, learning designer: math lessons, videos and simulations for schools and universities, and professional courses with an interactive lesson, storyboard and simulation.', 'og.jpg', '',
+  stage('A 3D studio with letters that spell Zia Khan and objects from his projects. Everything can be picked up. All projects can also be reached with the two buttons.',
+    T(('I design learning you can watch, touch and play.', 'أصمّم تعليماً تشاهده، وتلمسه، وتلعب به.'), 'h1'),
+    [go('schools/', ('Schools and universities', 'المدارس والجامعات')), go('professional/', ('Professional courses', 'الدورات المهنية'))]), '',
+  dict(tone=['#2468e8', '#ff9a0d'], split=-1.35, letters=ZK(), items=[
+    item('v8', 1.95, ENGINE, ENGINE_URL, None, [-6.0, -.45, .62], [2.25, -2.75, .5]), item('robot', 1.5, MECH, LAB + '?mod=car', None, [-5.35, 2.0, -.35], [-2.9, -1.35, -.35]),
+    item('drone', 1.8, DRONE, LAB + '?sec=el&drone=1', None, [-1.35, 2.75, -.6, .5], [.95, 1.75, -3.9, .5], True), item('bulb', 1.3, POWER, LAB + '?mod=ac', None, [-2.55, 1.6, .3, 1.62], [-1.35, -1.55, .3, 1.62]),
+    item('mcu', 1.25, CIRC, LAB + '?sec=el&mod=circ', None, [-3.85, 2.6, .38], [.25, -1.5, .3]), item('transistor', 1.05, CIRC, LAB + '?sec=el&mod=circ', None, [-2.35, 3.05, .5, -1.5], [1.35, -1.35, .5, -1.5]), item('resistor', 1.2, CIRC, LAB + '?sec=el&mod=circ', None, [-3.95, 1.25, -.5], [.55, -2.55, -.4]),
+    item('camera', .95, ('Animated explainers', 'شروحات متحركة'), 'schools/#motion', None, [-.75, 2.1, .35], [2.6, -1.3, -.3]), item('jet', 3.0, (TOOL['title'][0] + ': aviation course', TOOL['title'][1] + ': دورة صيانة الطائرات'), tc, None, [6.35, -.4, 1.0], [1.45, 4.3, .8]),
+    item('laptop', 1, (NEED['title'][0] + ': sales course', NEED['title'][1] + ': دورة المبيعات'), rn, 'assets/studio/shop.jpg', [3.0, 2.45, -.25], [-1.85, 3.35, .3]), item('phones', 1.25, of(NEED, 'simulation'), rn + '#simulation', None, [.95, 2.1, -.35], [2.6, 2.4, -.35]),
+    item('spanner', 1.35, of(TOOL, 'lesson'), tc + '#lesson', None, [.6, 3.75, 1.05], [-.3, 2.35, 1.2]), item('mallet', 1.35, of(TOOL, 'simulation'), tc + '#simulation', None, [5.05, 2.35, -.85], [-1.9, 5.0, 1.0]), item('pliers', 1.15, of(TOOL, 'simulation'), tc + '#simulation', None, [1.75, 3.35, .35], [1.1, 2.3, .5])]))
 
-def card(c):
-    n = len(pages(c)); extra = {'lesson': ('8 screens', '8 شاشات'), 'storyboard': (f'{n} pages', f'{n} صفحة'), 'simulation': ('3D', 'ثلاثية الأبعاد')}
-    parts = ''.join(f'<a class="part" href="{c["id"]}/#{k}">{ic}{T(t)}{T(extra[k], "small")}</a>' for k, t, ic in PARTS)
-    return f'''      <article class="course" id="{c['id']}">
-        <a class="pic" href="{c['id']}/" tabindex="-1" aria-hidden="true"><img src="{c['id']}/cover.jpg" width="1280" height="720" alt=""></a>
-        <div class="txt">
-          {T(c['subject'], 'p', 'class="subject"')}
-          <h2><a href="{c['id']}/">{T(c['title'])}</a></h2>
-          {T(c['line'], 'p')}
-          <div class="parts">{parts}</div>
-        </div>
-      </article>'''
-page('professional/', '../', ('Professional courses | Zia Khan', 'الدورات المهنية | Zia Khan'),
-  'Workplace training by Zia Khan. Every subject has an interactive lesson, a storyboard with a Kirkpatrick plan, and a 3D simulation.', 'professional/tool-check/cover.jpg', 'pro', f'''  <div class="page-top">
-    <div class="wrap">
-      {T(('Professional courses', 'الدورات المهنية'), 'h1')}
-      {T(('Every subject comes as a set of three: learn it in the lesson, see how it was planned in the storyboard, then practice in the simulation.', 'كل موضوع من ثلاثة أجزاء: تعلّم في الدرس، واطّلع على التخطيط في الستوري بورد، ثم تدرّب في المحاكاة.'), 'p')}
-    </div>
-  </div>
+def band(c, up, small=False):
+    parts = ''.join(go(f"{up}{c['id']}/#{k}", t) for k, t, _ in PARTS) if not small else go(f"{up}{c['id']}/", ('Open this course', 'افتح الدورة'))
+    kind = T(c['subject'], 'p', 'class="kind"') if not small else T((f"Next: {c['subject'][0]}", f"التالي: {c['subject'][1]}"), 'p', 'class="kind"')
+    return f'''<section class="band{' small' if small else ''}" id="{c['id']}" style="--tone:{c['tone']};--wide:url(../professional/{c['id']}/studio-wide.jpg);--tall:url(../professional/{c['id']}/studio-tall.jpg)">
   <div class="wrap">
-    <div class="courses">
-{chr(10).join(card(c) for c in COURSES)}
-    </div>
-  </div>''')
+    <div>{kind}<h2><a href="{up}{c['id']}/">{T(c['title'])}</a></h2>{T(c['line'], 'p', 'class="line"')}</div>
+    <div class="gos">{parts}</div>
+  </div>
+</section>'''
+page('professional/', '../', ('Professional courses | Zia Khan', 'الدورات المهنية | Zia Khan'),
+  'Workplace training by Zia Khan. Every subject has an interactive lesson, a storyboard with a Kirkpatrick plan, and a 3D simulation.', 'professional/og.jpg', 'pro',
+  stage('A 3D studio with letters that spell Courses, and objects from each course. Everything can be picked up.',
+    T(('Every course is a set of three: a lesson, its storyboard and a simulation.', 'كل دورة من ثلاثة أجزاء: درس، وستوري بورد، ومحاكاة.'), 'h1'),
+    [go(f"{c['id']}/", c['title']) for c in COURSES]), chr(10).join(band(c, '') for c in COURSES),
+  dict(tone=['#ff9a0d', '#ff9a0d'], aimTall=1.35, letters=dict(en=dict(wide=[dict(t=en('COURSES'), h=1.5, z=-.9)], tall=[dict(t=en('COURSES'), h=1.04, z=.9)]), ar=dict(wide=[dict(t=['ar-courses'], h=2.3, z=-.9)], tall=[dict(t=['ar-courses'], h=1.9, z=.9)])), items=[
+    item('jet', 3.0, TOOL['title'], 'tool-check/', None, [6.35, -.4, 1.0], [1.5, -1.7, .8]), item('chair', 2.0, NEED['title'], 'find-the-real-need/', None, [-6.25, -.5, .7], [-2.2, -1.8, .5]),
+    item('laptop', 1.15, NEED['title'], 'find-the-real-need/', 'find-the-real-need/simulation.jpg', [-3.3, 3.2, .3], [-1.8, 3.2, .3]), item('board', 1.05, of(TOOL, 'storyboard'), 'tool-check/#storyboard', 'tool-check/storyboard/03.jpg', [2.7, 3.2, -.25], [1.8, 3.1, -.3]),
+    item('phones', 1.3, of(NEED, 'simulation'), 'find-the-real-need/#simulation', None, [-5.5, 1.95, .3], None), item('camera', 1.0, of(NEED, 'lesson'), 'find-the-real-need/#lesson', None, [-1.1, 1.75, .3], [-1.0, 5.0, .3]), item('pos', 1.1, of(NEED, 'lesson'), 'find-the-real-need/#lesson', None, [-1.2, 3.6, .7], [.4, 4.6, .6]),
+    item('pliers', 1.15, of(TOOL, 'lesson'), 'tool-check/#lesson', None, [.2, 2.9, .5], [2.9, 4.9, .5]), item('spanner', 1.35, of(TOOL, 'lesson'), 'tool-check/#lesson', None, [1.0, 1.6, 1.1], [1.7, 4.9, .9]), item('mallet', 1.35, of(TOOL, 'simulation'), 'tool-check/#simulation', None, [5.1, 2.3, -.85], None), item('radio', 1.05, of(TOOL, 'simulation'), 'tool-check/#simulation', None, [4.5, 3.5, -.6], None)]), '--tone:#ff9a0d;--on:#101a33')
+
+# schools/index.html: only the header, studio and scripts between the marks are generated
+f = ROOT / 'schools/index.html'; h = f.read_text(); L2 = lambda k: ('Interactive lessons', 'دروس تفاعلية')
+top = stage('A 3D studio with letters that spell Schools, and objects from the lessons and labs. Everything can be picked up.',
+  T(('I make math you can watch, touch and play.', 'أصنع دروس رياضيات تشاهدها، وتلمسها، وتلعب بها.'), 'h1'),
+  [go('#motion', ('Explainer videos', 'شروحات متحركة')), go('#lessons', ('Interactive lessons', 'دروس تفاعلية')), go('#sims', ('Simulations', 'محاكاة')), go('#apps', ('Learning apps', 'تطبيقات تعليمية')), go('#web', ('Web design', 'تصميم مواقع'))], True)
+plan = dict(tone=['#2468e8', '#2468e8'], aimTall=1.3, letters=dict(en=dict(wide=[dict(t=en('SCHOOLS'), h=1.5, z=-.9)], tall=[dict(t=en('SCHOOLS'), h=1.05, z=.3)]), ar=dict(wide=[dict(t=['ar-schools'], h=2.1, z=-.9)], tall=[dict(t=['ar-schools'], h=1.75, z=.3)])), items=[
+    item('v8', 1.95, ENGINE, ENGINE_URL, None, [-6.2, -.45, .62], [-2.0, -2.6, .62]), item('robot', 2.1, MECH, LAB + '?mod=car', None, [6.0, -.3, 2.6], [.7, -2.6, -.4]), item('drone', 1.8, DRONE, LAB + '?sec=el&drone=1', None, [-1.0, 2.75, -.6, .5], [2.4, 1.8, -3.6, .5], True),
+    item('plane', 1.9, ('Explainer videos', 'شروحات متحركة'), '#motion', None, [3.4, 2.95, -.8, 2.5], [2.6, 1.6, -1.2, 2.5], True), item('laptop', 1.2, ('Interactive lessons', 'دروس تفاعلية'), '#lessons', '../assets/studio/math.jpg', [.2, 3.2, 0], [-1.6, 3.0, .3]), item('bulb', 1.4, POWER, LAB + '?mod=ac', None, [-2.4, 1.9, .3, 1.62], [1.0, 2.0, .3, 1.62]),
+    item('mcu', 1.35, CIRC, LAB + '?sec=el&mod=circ', None, [-4.4, 2.3, .38], [1.7, 3.2, .3]), item('transistor', 1.05, CIRC, LAB + '?sec=el&mod=circ', None, [-3.0, 3.5, .5, -1.5], [-1.9, 4.5, .5, -1.5]), item('resistor', 1.2, CIRC, LAB + '?sec=el&mod=circ', None, [2.6, 3.5, -.4], [2.4, 4.3, -.4]), item('camera', 1.05, ('Explainer videos', 'شروحات متحركة'), '#motion', None, [2.4, 1.9, -.35], [.6, 4.4, .2]), item('pliers', 1.1, ENGINE, ENGINE_URL, None, [4.7, 2.7, -.3], [2.9, 1.7, .6])])
+SUB = '''  <div class="subnav"><div class="wrap"><a href="#motion" data-ar="الرسوم المتحركة">Videos</a><a href="#lessons" data-ar="الدروس">Lessons</a><a href="#sims" data-ar="المحاكاة">Simulations</a><a href="#apps" data-ar="التطبيقات">Apps</a><a href="#web" data-ar="المواقع">Web</a></div></div>
+</header>'''
+def put(name, text):
+    global h; a, b = f'<!-- {name} -->', f'<!-- /{name} -->'; i, j = h.index(a) + len(a), h.index(b); h = h[:i] + '\n' + text + '\n' + h[j:]
+put('studio-head', head_bar('../', 'schools').replace('</header>', SUB)); put('studio', top); put('studio-scripts', scripts('../', plan)); f.write_text(h); print('schools/index.html', len(h))
 
 for i, c in enumerate(COURSES):
     ps = pages(c); n = len(ps); nx = COURSES[(i + 1) % len(COURSES)]
@@ -180,21 +221,18 @@ for i, c in enumerate(COURSES):
         <div class="thumbs" dir="ltr">{thumbs}</div>
       </div>'''
     fact = lambda a, b: f'<div>{T(a, "dt")}{T(b, "dd")}</div>'
-    page(f"professional/{c['id']}/", '../../', (f"{c['title'][0]}: {c['subject'][0]} course | Zia Khan", f"{c['title'][1]} | Zia Khan"), c['line'][0], f"professional/{c['id']}/cover.jpg", 'pro', f'''  <div class="page-top">
+    top = stage(f"A 3D studio with letters that spell {c['title'][0]} and objects from the course. Everything can be picked up.",
+      f'''<p><a href="../" data-ar="الدورات المهنية">Professional courses</a>{T((f" / {c['subject'][0]}", f" / {c['subject'][1]}"))}</p>{T(c['line'], 'h1')}''', [go('#' + k, t) for k, t, _ in PARTS])
+    items = [item(m, sz, of(c, k), '#' + k, img, w, tl) for m, sz, k, img, w, tl in c['items']]
+    page(f"professional/{c['id']}/", '../../', (f"{c['title'][0]}: {c['subject'][0]} course | Zia Khan", f"{c['title'][1]} | Zia Khan"), c['line'][0], f"professional/{c['id']}/og.jpg", 'pro', top, f'''  <section class="work">
     <div class="wrap">
-      <div class="crumb"><a href="../" data-ar="الدورات المهنية">Professional courses</a><span aria-hidden="true">/</span>{T(c['subject'])}</div>
-      {T(c['title'], 'h1')}
-      {T(c['line'], 'p')}
-      <dl class="facts">{fact(('Method', 'الطريقة'), c['method'])}{fact(('For', 'الفئة المستهدفة'), c['who'])}{fact(('Format', 'الصيغة'), ('HTML5, with a SCORM 1.2 package for an LMS', 'HTML5، مع حزمة SCORM 1.2 لأنظمة التعلّم'))}</dl>
-    </div>
-  </div>
-  <section class="work">
-    <div class="wrap">
+      {T(c['title'], 'h2')}
       <div class="trio" role="tablist" aria-label="Course parts">{tabs}</div>
 {live('lesson', c['lesson'], ('Start the lesson', 'ابدأ الدرس'))}
 {board}
 {live('simulation', c['sim'], ('Start the simulation', 'ابدأ المحاكاة'))}
+      <dl class="facts" style="margin:clamp(36px,4vw,56px) 0 0">{fact(('Method', 'الطريقة'), c['method'])}{fact(('For', 'الفئة المستهدفة'), c['who'])}{fact(('Format', 'الصيغة'), ('HTML5, with a SCORM 1.2 package for an LMS', 'HTML5، مع حزمة SCORM 1.2 لأنظمة التعلّم'))}</dl>
       {T(c['note'], 'p', 'class="note"')}
-      <div class="next">{T(('Next subject:', 'الموضوع التالي:'))}<a class="btn ghost" href="../{nx['id']}/">{T(nx['subject'])}{ARR}</a></div>
     </div>
-  </section>''')
+  </section>
+{band(nx, '../', True)}''', dict(tone=[c['tone']] * 2, aimTall=.85, letters=c['letters'], items=items), f"--tone:{c['tone']}")

@@ -21,12 +21,15 @@
   if (!start) { try { start = localStorage.getItem('lang'); } catch (e) {} }
   setLang(start === 'ar' ? 'ar' : 'en');
 
+  /* the header turns solid once the studio has scrolled away */
+  if (!document.body.classList.contains('home')) addEventListener('scroll', () => document.querySelector('header').classList.toggle('solid', scrollY > document.getElementById('stage').offsetHeight - 90), { passive: true });
+
   /* ---------- course page: lesson, storyboard, simulation ---------- */
   const tabs = [...document.querySelectorAll('.trio .tab')];
   if (!tabs.length) return;
   const W = 1280, H = 800, live = [...document.querySelectorAll('.screen')];
   const fit = s => { const f = s.querySelector('iframe'); if (f && s.clientWidth) f.style.transform = `scale(${s.clientWidth / W})`; };
-  const stop = s => { const f = s.querySelector('iframe'); if (f) f.remove(); s.querySelector('.start').style.display = ''; s.parentElement.querySelector('.go').hidden = false; };
+  const stop = s => { const f = s.querySelector('iframe'); if (f) { f.remove(); document.body.classList.remove('playing'); } s.querySelector('.start').style.display = ''; s.parentElement.querySelector('.go').hidden = false; };
   live.forEach(s => {
     const go = s.parentElement.querySelector('.go'), cover = s.querySelector('.start');
     [go, cover].forEach(b => b.addEventListener('click', e => {
@@ -36,6 +39,7 @@
       f.title = s.dataset.live === 'lesson/' ? 'Interactive lesson' : 'Simulation';
       f.allow = 'autoplay; fullscreen'; f.src = s.dataset.live;
       f.style.width = W + 'px'; f.style.height = H + 'px';
+      document.body.classList.add('playing');   // the studio rests while a lesson runs
       s.append(f); cover.style.display = 'none'; go.hidden = true; fit(s); f.focus({ preventScroll: true });
       scrollTo({ top: scrollY + s.getBoundingClientRect().top - 84, behavior: 'smooth' });
     }));
@@ -59,8 +63,9 @@
       n.focus(); show(n.dataset.k, true);
     };
   });
-  const fromHash = () => { const k = location.hash.slice(1); if (tabs.some(t => t.dataset.k === k)) { show(k); document.querySelector('.trio').scrollIntoView({ block: 'start' }); scrollBy({ top: -120, behavior: 'instant' }); } };
+  const fromHash = () => { const k = location.hash.slice(1); if (tabs.some(t => t.dataset.k === k)) { show(k); document.querySelector('.trio').scrollIntoView({ block: 'start' }); } };
   show('lesson'); fromHash(); addEventListener('hashchange', fromHash);
+  document.querySelectorAll('#stage a[href^="#"], #tag').forEach(a => a.addEventListener('click', e => { if (a.getAttribute('href') === location.hash) { e.preventDefault(); fromHash(); } }));
 
   /* ---------- storyboard pages ---------- */
   const img = document.getElementById('sb'), link = img.parentElement, n = +document.querySelector('.book').dataset.pages;

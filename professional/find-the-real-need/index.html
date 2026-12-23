@@ -11,18 +11,19 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Find the real need: Sales course | Zia Khan">
 <meta property="og:description" content="The seller asks questions, finds what the customer really needs, and chooses the right product.">
-<meta property="og:image" content="https://ziakhan029-hub.github.io/zia-showcase/professional/find-the-real-need/cover.jpg">
+<meta property="og:image" content="https://ziakhan029-hub.github.io/zia-showcase/professional/find-the-real-need/og.jpg">
 <meta property="og:url" content="https://ziakhan029-hub.github.io/zia-showcase/professional/find-the-real-need/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
-<body>
+<body style="--tone:#07834f">
 
 <header>
   <div class="wrap">
-    <a class="logo" href="../../"><i></i>Zia Khan</a>
+    <a class="logo" href="../../">Zia Khan</a>
     <div class="head-end">
       <nav aria-label="Main"><a href="../../schools/" data-ar="المدارس والجامعات">Schools and universities</a><a href="../../professional/" aria-current="page" data-ar="الدورات المهنية">Professional courses</a></nav>
       <button id="lang-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="lang-label" class="to-ar">العربية</span></button>
@@ -31,16 +32,16 @@
 </header>
 
 <main id="top">
-  <div class="page-top">
-    <div class="wrap">
-      <div class="crumb"><a href="../" data-ar="الدورات المهنية">Professional courses</a><span aria-hidden="true">/</span><span data-ar="المبيعات">Sales</span></div>
-      <h1 data-ar="اكتشف الحاجة الحقيقية">Find the real need</h1>
-      <p data-ar="يسأل البائع العميل، ويكتشف ما يحتاجه فعلاً، ثم يختار المنتج المناسب.">The seller asks questions, finds what the customer really needs, and chooses the right product.</p>
-      <dl class="facts"><div><dt data-ar="الطريقة">Method</dt><dd data-ar="اسأل، استمع، اختر">Ask, listen, choose</dd></div><div><dt data-ar="الفئة المستهدفة">For</dt><dd data-ar="البائعون في المتاجر">Shop sellers</dd></div><div><dt data-ar="الصيغة">Format</dt><dd data-ar="HTML5، مع حزمة SCORM 1.2 لأنظمة التعلّم">HTML5, with a SCORM 1.2 package for an LMS</dd></div></dl>
-    </div>
-  </div>
+<div id="stage">
+  <canvas id="cv" role="img" aria-label="A 3D studio with letters that spell Find the real need and objects from the course. Everything can be picked up."></canvas>
+  <p id="wait" data-ar="نجهّز الاستوديو…">Setting up the studio…</p>
+  <div class="say"><p><a href="../" data-ar="الدورات المهنية">Professional courses</a><span data-ar=" / المبيعات"> / Sales</span></p><h1 data-ar="يسأل البائع العميل، ويكتشف ما يحتاجه فعلاً، ثم يختار المنتج المناسب.">The seller asks questions, finds what the customer really needs, and chooses the right product.</h1></div>
+  <div class="dock"><div class="gos"><a class="go3" href="#lesson"><span data-ar="درس تفاعلي">Interactive lesson</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="go3" href="#storyboard"><span data-ar="ستوري بورد">Storyboard</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="go3" href="#simulation"><span data-ar="محاكاة">Simulation</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="mid"><span id="hint" data-ar="التقط أي شيء">Pick anything up</span><button type="button" id="tidy" data-ar="رتّب">Tidy up</button><button type="button" id="snd" aria-pressed="true" data-ar="الصوت">Sound</button></div></div>
+  <a id="tag" hidden><span id="tagname"></span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
   <section class="work">
     <div class="wrap">
+      <h2 data-ar="اكتشف الحاجة الحقيقية">Find the real need</h2>
       <div class="trio" role="tablist" aria-label="Course parts"><button class="tab" role="tab" id="t-lesson" aria-controls="lesson-pane" aria-selected="true" data-k="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M10 8l4 2.5-4 2.5z"/></svg><div><b data-ar="درس تفاعلي">Interactive lesson</b><span data-ar="تعلّم">Learn it</span></div></button><button class="tab" role="tab" id="t-storyboard" aria-controls="storyboard-pane" aria-selected="false" data-k="storyboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8v5H8zM8 16h8"/></svg><div><b data-ar="ستوري بورد">Storyboard</b><span data-ar="اطّلع على الخطة">See the plan</span></div></button><button class="tab" role="tab" id="t-simulation" aria-controls="simulation-pane" aria-selected="false" data-k="simulation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg><div><b data-ar="محاكاة">Simulation</b><span data-ar="تدرّب">Practice it</span></div></button></div>
       <div class="pane" id="lesson-pane" role="tabpanel" aria-labelledby="t-lesson">
         <div class="pane-head"><p data-ar="ثلاثة عملاء، وسؤالان لكل منهم، ومنتج واحد توصي به. ووجه العميل يخبرك إن أصبت.">Three customers, two questions each, one product to recommend. The face shows if the choice was right.</p><a class="btn go" href="lesson/" target="_blank" rel="noopener" data-goatcounter-click="start-find-the-real-need-lesson"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5l14 8.5-14 8.5z"/></svg><span data-ar="ابدأ الدرس">Start the lesson</span></a></div>
@@ -58,10 +59,16 @@
         <div class="screen" data-live="simulation/"><img src="simulation.jpg" width="1280" height="800" alt="" loading="lazy"><a class="start" href="simulation/" target="_blank" rel="noopener" data-goatcounter-click="start-find-the-real-need-simulation" aria-label="Start the simulation"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5l14 8.5-14 8.5z"/></svg></i></a></div>
         <div class="under"><a class="open-link" href="simulation/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg><span data-ar="افتح بملء الشاشة">Open full screen</span></a><span data-ar="باللغة الإنجليزية">In English</span></div>
       </div>
+      <dl class="facts" style="margin:clamp(36px,4vw,56px) 0 0"><div><dt data-ar="الطريقة">Method</dt><dd data-ar="اسأل، استمع، اختر">Ask, listen, choose</dd></div><div><dt data-ar="الفئة المستهدفة">For</dt><dd data-ar="البائعون في المتاجر">Shop sellers</dd></div><div><dt data-ar="الصيغة">Format</dt><dd data-ar="HTML5، مع حزمة SCORM 1.2 لأنظمة التعلّم">HTML5, with a SCORM 1.2 package for an LMS</dd></div></dl>
       <p class="note" data-ar="دورة نموذجية. المتجر والعملاء والمنتجات خياليون.">Sample course. The shop, customers and products are fictional.</p>
-      <div class="next"><span data-ar="الموضوع التالي:">Next subject:</span><a class="btn ghost" href="../tool-check/"><span data-ar="صيانة الطائرات">Aviation maintenance</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
   </section>
+<section class="band small" id="tool-check" style="--tone:#dc3522;--wide:url(../professional/tool-check/studio-wide.jpg);--tall:url(../professional/tool-check/studio-tall.jpg)">
+  <div class="wrap">
+    <div><p class="kind" data-ar="التالي: صيانة الطائرات">Next: Aviation maintenance</p><h2><a href="../tool-check/"><span data-ar="فحص الأدوات">Tool check</span></a></h2><p class="line" data-ar="بعد كل عمل، يتأكد الفني من عدم بقاء أي أداة داخل الطائرة.">After every job, the technician checks that no tool is left inside the aircraft.</p></div>
+    <div class="gos"><a class="go3" href="../tool-check/"><span data-ar="افتح الدورة">Open this course</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</section>
 </main>
 
 <section class="contact" id="contact">
@@ -86,6 +93,14 @@
 </section>
 <footer><div class="wrap"><span data-ar="© 2026 Zia Khan. صُمّم وبُني يدوياً بـ HTML وCSS وJavaScript.">© 2026 Zia Khan. Built by hand with HTML, CSS and JavaScript.</span> <a href="mailto:ziak6666@gmail.com">ziak6666@gmail.com</a> · <span data-ar="جميع الحقوق محفوظة.">All rights reserved.</span></div></footer>
 <script src="../../assets/site.js"></script>
+<script>addEventListener("error", function () { if (!document.body.classList.contains("ready")) document.body.classList.add("flat"); }, true); setTimeout(function () { if (!document.body.classList.contains("ready")) document.body.classList.add("flat"); }, 25000);</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+<script>var exports = {}, require = () => ({ performance: window.performance });</script>
+<script src="https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.cjs.js"></script>
+<script>var CANNON = exports;</script>
+<script>window.STUDIO = {"tone":["#07834f","#07834f"],"aimTall":0.85,"letters":{"en":{"wide":[{"t":["l-r","l-e","l-a","l-l"," ","l-n","l-e","l-e","l-d"],"h":1.4,"z":-0.9,"gap":0.55}],"tall":[{"t":["l-r","l-e","l-a","l-l"],"h":1.35,"z":-1.9,"x":-3.4},{"t":["l-n","l-e","l-e","l-d"],"h":1.6,"z":1.35}]},"ar":{"wide":[{"t":["ar-real"," ","ar-need"],"h":1.2,"z":-0.9,"gap":0.5}],"tall":[{"t":["ar-need"],"h":1.4,"z":-1.9,"x":-3.4},{"t":["ar-real"],"h":1.4,"z":1.35}]}},"items":[{"m":"laptop","s":1.15,"name":["Find the real need: interactive lesson","اكتشف الحاجة الحقيقية: درس تفاعلي"],"url":"#lesson","wide":[-3.3,3.3,0.3],"tall":[-1.85,3.7,0.3],"img":"lesson.jpg"},{"m":"board","s":1.0,"name":["Find the real need: storyboard","اكتشف الحاجة الحقيقية: ستوري بورد"],"url":"#storyboard","wide":[-0.35,3.3,-0.05],"tall":[2.45,-1.9,-0.25],"img":"storyboard/03.jpg"},{"m":"laptop","s":1.15,"name":["Find the real need: simulation","اكتشف الحاجة الحقيقية: محاكاة"],"url":"#simulation","wide":[2.7,3.2,-0.3],"tall":[1.8,3.9,-0.3],"img":"simulation.jpg"},{"m":"chair","s":1.8,"name":["Find the real need: simulation","اكتشف الحاجة الحقيقية: محاكاة"],"url":"#simulation","wide":[-6.3,-0.4,0.7],"tall":null},{"m":"phones","s":1.9,"name":["Find the real need: simulation","اكتشف الحاجة الحقيقية: محاكاة"],"url":"#simulation","wide":[6.1,-0.4,-0.45],"tall":null},{"m":"camera","s":1.0,"name":["Find the real need: simulation","اكتشف الحاجة الحقيقية: محاكاة"],"url":"#simulation","wide":[5.1,2.0,-0.4],"tall":[-2.3,-0.45,0.3]},{"m":"pos","s":1.1,"name":["Find the real need: simulation","اكتشف الحاجة الحقيقية: محاكاة"],"url":"#simulation","wide":[4.7,3.4,0.5],"tall":[-0.4,-0.5,0.9]},{"m":"pos","s":1.1,"name":["Find the real need: interactive lesson","اكتشف الحاجة الحقيقية: درس تفاعلي"],"url":"#lesson","wide":[-5.4,2.4,-0.4],"tall":[1.4,-0.45,-0.5]}],"up":"../../"};</script>
+<script src="../../assets/studio/core.js"></script>
+<script src="../../assets/studio/studio.js"></script>
 <!-- visitor stats: https://ziakhan.goatcounter.com (no cookies) -->
 <script data-goatcounter="https://ziakhan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
