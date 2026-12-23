@@ -37,6 +37,18 @@ COURSES = [
                  ar=dict(wide=[dict(t=['ar-real', ' ', 'ar-need'], h=1.2, z=-.9, gap=.5)], tall=[dict(t=['ar-need'], h=1.4, z=-1.9, x=-3.4), dict(t=['ar-real'], h=1.4, z=1.35)])),
     items=[('laptop', 1.15, 'lesson', 'lesson.jpg', [-3.3, 3.3, .3], [-1.85, 3.7, .3]), ('board', 1.0, 'storyboard', 'storyboard/03.jpg', [-.35, 3.3, -.05], [2.45, -1.9, -.25]), ('laptop', 1.15, 'simulation', 'simulation.jpg', [2.7, 3.2, -.3], [1.8, 3.9, -.3]),
            ('chair', 1.8, 'simulation', None, [-6.3, -.4, .7], None), ('phones', 1.9, 'simulation', None, [6.1, -.4, -.45], None), ('camera', 1.0, 'simulation', None, [5.1, 2.0, -.4], [-2.3, -.45, .3]), ('pos', 1.1, 'simulation', None, [4.7, 3.4, .5], [-.4, -.5, .9]), ('pos', 1.1, 'lesson', None, [-5.4, 2.4, -.4], [1.4, -.45, -.5])]),
+  dict(id='first-day', aim=1.2, r=.92, tone='#6a35d9',
+    subject=('Retail', 'تجارة التجزئة'), title=('First day at the store', 'اليوم الأول في المتجر'),
+    line=('New staff learn to help a customer, keep the store safe and ask when they are not sure.', 'يتعلّم الموظف الجديد كيف يساعد العميل، ويحافظ على سلامة المتجر، ويسأل عندما لا يكون متأكداً.'),
+    method=('Look, act, tell', 'لاحظ، تصرّف، أبلغ'), who=('New store staff', 'الموظفون الجدد في المتاجر'),
+    lesson=('Three small jobs on day one: a customer with an allergy question, a blocked fire exit and old milk on the shelf.', 'ثلاث مهام في اليوم الأول: عميلة تسأل عن الحساسية، ومخرج طوارئ مسدود، وحليب انتهت صلاحيته على الرف.'),
+    sim=('Walk through a 3D store and do four jobs by hand. Walk past the wet floor, and a trolley hits the cans.', 'تجوّل في متجر ثلاثي الأبعاد ونفّذ أربع مهام بيدك. إن تجاهلت الأرضية المبللة، تنزلق عربة وتصطدم بالعلب.'),
+    note=('Sample course. The store, people and products are fictional. It does not replace a store’s own safety and food rules.', 'دورة نموذجية. المتجر والأشخاص والمنتجات خياليون، ولا تغني عن قواعد السلامة والغذاء الخاصة بالمتجر.'),
+    letters=dict(en=dict(wide=[dict(t=en('FIRST DAY'), h=1.4, z=-.9, gap=.55)], tall=[dict(t=en('FIRST'), h=1.16, z=-1.9, x=-3.4), dict(t=en('DAY'), h=1.5, z=1.5, x=-3.25)]),
+                 ar=dict(wide=[dict(t=['ar-first', ' ', 'ar-day'], h=1.75, z=-.9, gap=.5)], tall=[dict(t=['ar-day'], h=1.5, z=-1.9, x=-3.3), dict(t=['ar-first'], h=1.6, z=1.5, x=-3.0)])),
+    items=[('laptop', 1.15, 'lesson', 'lesson.jpg', [-3.3, 3.3, .3], [-1.85, 3.7, .3]), ('board', 1.0, 'storyboard', 'storyboard/05.jpg', [-.35, 3.3, -.05], [2.45, -1.9, -.25]), ('laptop', 1.15, 'simulation', 'simulation.jpg', [2.7, 3.2, -.3], None),
+           ('trolley', 2.0, 'simulation', None, [-6.15, .1, -.5], [1.75, 4.15, -.6]), ('wet', 1.75, 'simulation', None, [6.15, -.4, -.4], [2.5, 1.45, -.3]), ('ext', 1.3, 'simulation', None, [4.9, 1.75, -.5], [3.0, -.6, -.4]), ('milk', 1.0, 'lesson', None, [-5.35, 3.0, .4], [-2.8, -.75, .3]),
+           ('cake', 1.15, 'lesson', None, [5.05, 3.35, .2], [1.45, -.75, .2]), ('carton', 1.1, 'lesson', None, [-1.55, 1.6, .35], [-1.55, -.8, .3]), ('can', .56, 'simulation', None, [.75, 1.7, .4], [-.4, -.75, .4]), ('can', .56, 'simulation', None, [1.35, 1.55, 1.3], [.35, -.55, 1.3]), ('can', .56, 'simulation', None, [1.15, 2.1, 2.2], None)]),
 ]
 
 esc = lambda s: s.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
@@ -59,7 +71,7 @@ assert 'data-i18n' not in reach
 LANG = '''<button id="lang-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="lang-label" class="to-ar">العربية</span></button>'''
 
 TIDY = svg('<path d="M4 12a8 8 0 108-8H7M10 1L7 4l3 3"/>', 2.4)
-V = '3'   # raise after changing site.css, site.js or the studio, so returning visitors get the new files
+V = '4'   # raise after changing site.css, site.js or the studio, so returning visitors get the new files
 EARLY = '''<script>(function (h, m, l) { try { l = new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang'); } catch (e) {} if (l === 'ar') { h.lang = 'ar'; h.dir = 'rtl'; } function t() { h.classList.toggle('tall', m.matches); } t(); m.addEventListener('change', t); })(document.documentElement, matchMedia('(max-aspect-ratio: 41/50)'));</script>'''
 # the ready-made picture shows at once; the 3D loads behind it and takes its place
 STILL = '''(function (i, h) { window.showStill = function () { var s = i.dataset.src + (h.classList.contains('tall') ? 'tall' : 'wide') + (h.lang === 'ar' ? '-ar' : '') + '.webp'; if (i.getAttribute('src') !== s) i.src = s; }; showStill(); new MutationObserver(function () { if (!document.body.classList.contains('ready')) showStill(); }).observe(h, { attributes: true, attributeFilter: ['lang', 'class'] }); })(document.getElementById('still'), document.documentElement);'''
@@ -97,7 +109,7 @@ def stage(still, label, say, gos, many=False, r=1):
     <canvas id="cv" role="img" aria-label="{esc(label)}"></canvas>
     <a id="tag" hidden><span id="tagname"></span>{ARR}</a>
   </div>
-  <div class="dock">{'<div class="gos many">' if many else '<div class="gos">'}{''.join(gos)}</div>{mid}</div>
+  <div class="dock">{'<div class="gos many">' if many is True else '<div class="gos full">' if many else '<div class="gos">'}{''.join(gos)}</div>{mid}</div>
 </div>'''
 
 def head_bar(up, area):
@@ -170,7 +182,7 @@ ENGINE, MECH, DRONE, POWER, CIRC = ('Engine Lab', 'مختبر المحرك'), ('
 ENGINE_URL = 'https://ziakhan029-hub.github.io/engine-assembly-simulator/simulator/'
 part = {k: t for k, t, _ in PARTS}
 of = lambda c, k: (f"{c['title'][0]}: {part[k][0].lower()}", f"{c['title'][1]}: {part[k][1]}")
-TOOL, NEED = COURSES[0], COURSES[1]
+TOOL, NEED, FIRST = COURSES
 
 ZK = lambda: dict(en=dict(wide=[dict(t=en('ZIA KHAN'), h=1.5, z=-.9, gap=.6)], tall=[dict(t=en('ZIA'), h=1.5, z=-3.1, x=-3.35), dict(t=en('KHAN'), h=1.5, z=.95)]))
 tc, rn = 'professional/tool-check/', 'professional/find-the-real-need/'
@@ -185,7 +197,7 @@ page('', '', ('Zia Khan, Learning Designer', 'Zia Khan | مصمم تعليمي')
     item('mcu', 1.25, CIRC, LAB + '?sec=el&mod=circ', None, [-3.85, 2.6, .38], [.25, -1.5, .3]), item('transistor', 1.05, CIRC, LAB + '?sec=el&mod=circ', None, [-2.35, 3.05, .5, -1.5], [1.35, -1.35, .5, -1.5]), item('resistor', 1.2, CIRC, LAB + '?sec=el&mod=circ', None, [-3.95, 1.25, -.5], [.55, -2.55, -.4]),
     item('camera', .95, ('Animated explainers', 'شروحات متحركة'), 'schools/#motion', None, [-.75, 2.1, .35], [2.6, -1.3, -.3]), item('jet', 3.0, (TOOL['title'][0] + ': aviation course', TOOL['title'][1] + ': دورة صيانة الطائرات'), tc, None, [6.35, -.4, 1.0], [1.45, 4.3, .8]),
     item('laptop', 1, (NEED['title'][0] + ': sales course', NEED['title'][1] + ': دورة المبيعات'), rn, 'assets/studio/shop.jpg', [3.0, 2.45, -.25], [-1.85, 3.35, .3]), item('phones', 1.25, of(NEED, 'simulation'), rn + '#simulation', None, [.95, 2.1, -.35], [2.6, 2.4, -.35]),
-    item('spanner', 1.35, of(TOOL, 'lesson'), tc + '#lesson', None, [.6, 3.75, 1.05], [-.3, 2.35, 1.2]), item('mallet', 1.35, of(TOOL, 'simulation'), tc + '#simulation', None, [5.05, 2.35, -.85], [-1.9, 5.0, 1.0]), item('pliers', 1.15, of(TOOL, 'simulation'), tc + '#simulation', None, [1.75, 3.35, .35], [1.1, 2.3, .5])]))
+    item('milk', .95, (FIRST['title'][0] + ': retail course', FIRST['title'][1] + ': دورة التجزئة'), 'professional/first-day/', None, [-.1, 3.7, -.3], [-.3, 2.35, .2]), item('mallet', 1.35, of(TOOL, 'simulation'), tc + '#simulation', None, [5.05, 2.35, -.85], [-1.9, 5.0, 1.0]), item('pliers', 1.15, of(TOOL, 'simulation'), tc + '#simulation', None, [1.75, 3.35, .35], [1.1, 2.3, .5])]))
 
 def band(c, up, small=False):
     parts = ''.join(go(f"{up}{c['id']}/#{k}", t) for k, t, _ in PARTS) if not small else go(f"{up}{c['id']}/", ('Open this course', 'افتح الدورة'))
@@ -200,12 +212,12 @@ page('professional/', '../', ('Professional courses | Zia Khan', 'الدورات
   'Workplace training by Zia Khan. Every subject has an interactive lesson, a storyboard with a Kirkpatrick plan, and a 3D simulation.', 'professional/og.jpg', 'pro',
   stage('../assets/studio/still/courses-', 'A 3D studio with letters that spell Courses, and objects from each course. Everything can be picked up.',
     T(('Every course is a set of three: a lesson, its storyboard and a simulation.', 'كل دورة من ثلاثة أجزاء: درس، وستوري بورد، ومحاكاة.'), 'h1'),
-    [go(f"{c['id']}/", c['title']) for c in COURSES], r=.94), chr(10).join(band(c, '') for c in COURSES),
+    [go(f"{c['id']}/", c['title']) for c in COURSES], 'full', r=.94), chr(10).join(band(c, '') for c in COURSES),
   dict(tone=['#ff9a0d', '#ff9a0d'], aimTall=1.2, letters=dict(en=dict(wide=[dict(t=en('COURSES'), h=1.5, z=-.9)], tall=[dict(t=en('COURSES'), h=1.04, z=.9)]), ar=dict(wide=[dict(t=['ar-courses'], h=2.3, z=-.9)], tall=[dict(t=['ar-courses'], h=1.9, z=.9)])), items=[
-    item('jet', 3.0, TOOL['title'], 'tool-check/', None, [6.35, -.4, 1.0], [1.5, -1.7, .8]), item('chair', 2.0, NEED['title'], 'find-the-real-need/', None, [-6.25, -.5, .7], [-2.2, -1.8, .5]),
+    item('jet', 3.0, TOOL['title'], 'tool-check/', None, [6.35, -.4, 1.0], [1.5, -1.7, .8]), item('trolley', 2.1, FIRST['title'], 'first-day/', None, [-6.2, -.35, -.5], [-2.1, -1.35, -.5]),
     item('laptop', 1.15, NEED['title'], 'find-the-real-need/', 'find-the-real-need/simulation.jpg', [-3.3, 3.2, .3], [-1.8, 3.2, .3]), item('board', 1.05, of(TOOL, 'storyboard'), 'tool-check/#storyboard', 'tool-check/storyboard/03.jpg', [2.7, 3.2, -.25], [1.8, 3.1, -.3]),
-    item('phones', 1.3, of(NEED, 'simulation'), 'find-the-real-need/#simulation', None, [-5.5, 1.95, .3], None), item('camera', 1.0, of(NEED, 'lesson'), 'find-the-real-need/#lesson', None, [-1.1, 1.75, .3], [-1.0, 5.0, .3]), item('pos', 1.1, of(NEED, 'lesson'), 'find-the-real-need/#lesson', None, [-1.2, 3.6, .7], [.4, 4.6, .6]),
-    item('pliers', 1.15, of(TOOL, 'lesson'), 'tool-check/#lesson', None, [.2, 2.9, .5], [2.65, 4.8, .5]), item('spanner', 1.35, of(TOOL, 'lesson'), 'tool-check/#lesson', None, [1.0, 1.6, 1.1], [1.7, 4.9, .9]), item('mallet', 1.35, of(TOOL, 'simulation'), 'tool-check/#simulation', None, [5.1, 2.3, -.85], None), item('radio', 1.05, of(TOOL, 'simulation'), 'tool-check/#simulation', None, [4.5, 3.5, -.6], None)]), '--tone:#ff9a0d;--on:#101a33')
+    item('wet', 1.35, of(FIRST, 'simulation'), 'first-day/#simulation', None, [-5.35, 2.1, .3], None), item('camera', 1.0, of(NEED, 'lesson'), 'find-the-real-need/#lesson', None, [-1.1, 1.75, .3], [-1.0, 5.0, .3]), item('pos', 1.1, of(NEED, 'lesson'), 'find-the-real-need/#lesson', None, [-1.2, 3.6, .7], [.4, 4.6, .6]),
+    item('pliers', 1.15, of(TOOL, 'lesson'), 'tool-check/#lesson', None, [.2, 2.9, .5], [2.65, 4.8, .5]), item('spanner', 1.35, of(TOOL, 'lesson'), 'tool-check/#lesson', None, [1.0, 1.6, 1.1], [1.7, 4.9, .9]), item('mallet', 1.35, of(TOOL, 'simulation'), 'tool-check/#simulation', None, [5.1, 2.3, -.85], None), item('milk', .95, of(FIRST, 'lesson'), 'first-day/#lesson', None, [4.45, 3.4, -.6], None)]), '--tone:#ff9a0d;--on:#101a33')
 
 # schools/index.html: only the header, studio and scripts between the marks are generated
 f = ROOT / 'schools/index.html'; h = f.read_text(); L2 = lambda k: ('Interactive lessons', 'دروس تفاعلية')

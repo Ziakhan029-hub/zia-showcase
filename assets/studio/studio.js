@@ -97,7 +97,7 @@ async function letters() {
   return true;
 }
 
-const MASS = { v8: 26, robot: 9, drone: 2, plane: 3, bulb: 1, mcu: 1, transistor: .6, resistor: .5, jet: 40, spanner: 2, mallet: 2, pliers: 1.6, ratchet: 1.8, driver: 1, hex: .6, camera: 2.4, phones: 1.6, radio: 1.4, pump: 7, ecu: 3, pos: 1, chair: 8 };
+const MASS = { v8: 26, robot: 9, drone: 2, plane: 3, bulb: 1, mcu: 1, transistor: .6, resistor: .5, jet: 40, spanner: 2, mallet: 2, pliers: 1.6, ratchet: 1.8, driver: 1, hex: .6, camera: 2.4, phones: 1.6, radio: 1.4, pump: 7, ecu: 3, pos: 1, chair: 8, trolley: 6, wet: 1.6, milk: 1.1, can: .5, ext: 4, cake: 1.5, carton: 2 };
 const pics = {}; for (const i of Q.items) if (i.img) pics[i.img] = pics[i.img] || new THREE.TextureLoader().loadAsync(i.img);   // everything downloads side by side
 const first = letters(); await Promise.all(Q.items.filter(i => !i.img).map(i => need(i.m)));
 for (const it of Q.items) {
@@ -107,6 +107,8 @@ for (const it of Q.items) {
   if (k === 'jet') sh = [[bx(s * .96, .47 * s, .47 * s), [0, -.088 * s, -.113 * s]]];
   if (k === 'mallet') sh = [[bx(z[0], z[1], .28 * s), [0, 0, -z[2] / 2 + .14 * s]], [bx(.09 * s, .09 * s, z[2] * .95)]];
   if (k === 'phones') sh = [[new C.Cylinder(.24 * s, .24 * s, .05 * s, 18), [0, -z[1] / 2 + .025 * s, 0]], [bx(z[0], .34 * s, z[2] * .6), [0, -.02 * s, 0]], [bx(.5 * s, .2 * s, .12 * s), [0, z[1] / 2 - .1 * s, 0]]];
+  if (k === 'can' || k === 'milk' || k === 'cake') sh = [[new C.Cylinder(z[0] / 2, z[0] / 2, z[1], 18)]];
+  if (k === 'ext') sh = [[new C.Cylinder(.18 * s, .18 * s, z[1], 16), [-.03 * s, 0, 0]]];
   if (k === 'transistor') sh = [[bx(z[0], .36 * s, z[2]), [0, z[1] / 2 - .18 * s, 0]], [bx(z[0] * .8, .6 * s, .05 * s), [0, -.18 * s, 0]]];
   if (k === 'plane') sh = [[bx(z[0], .3 * s, .3 * s)], [bx(.25 * s, .08 * s, z[2])]];
   thing(k, mesh, MASS[k] || 1, sh, it.name, it.url, { it });
@@ -173,7 +175,7 @@ tag.onclick = () => { if (window.goatcounter && goatcounter.count) goatcounter.c
 $('#tidy').onclick = () => { wake(); show(null); place(true); };
 
 /* ---------- sounds ---------- */
-let ac = null, sound = true, lastHit = 0; const METAL = new Set(['v8', 'jet', 'spanner', 'pliers', 'drone', 'resistor', 'transistor', 'ratchet', 'pump']);
+let ac = null, sound = true, lastHit = 0; const METAL = new Set(['v8', 'jet', 'spanner', 'pliers', 'drone', 'resistor', 'transistor', 'ratchet', 'pump', 'trolley', 'can', 'ext']);
 const wake = () => { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); };
 function knock(t, v) {
   const now = ac.currentTime; if (now - lastHit < .035) return; lastHit = now; const m = t.b.mass, g = ac.createGain(), k = clamp(v / 9, .03, .5), len = METAL.has(t.k) ? .5 : .16; g.connect(ac.destination); g.gain.setValueAtTime(k * .5, now); g.gain.exponentialRampToValueAtTime(.0001, now + len);

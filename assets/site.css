@@ -374,3 +374,4 @@ html:not(.tall) .home .gos { display: contents; } html:not(.tall) .home .mid { o
   .band .wrap { gap: 0; } .band .wrap > div:first-child { width: 100%; } .band .go3 { font-size: 18px; padding: 13px 20px; }
   .band .wrap > div:first-child::after { content: ''; display: block; aspect-ratio: 1 / .84; margin: 4px calc(-1 * var(--g)) 10px; background: var(--tall) 50% 78% / cover no-repeat; -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 90%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 90%, transparent); }
 }
+.tall .gos.full .go3 { flex: 1 1 100% !important; }
